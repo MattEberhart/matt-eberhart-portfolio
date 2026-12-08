@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matt Eberhart — Resume</title>
+<!-- Source for public/resume.pdf. Rebuild with: pnpm resume:pdf -->
+<style>
+  @page { size: Letter; margin: 0.45in 0.55in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.26;
+    color: #1f2328;
+  }
+  h1 {
+    text-align: center;
+    font-size: 20pt;
+    letter-spacing: 0.04em;
+    color: #1f3a68;
+    margin-bottom: 3pt;
+  }
+  .contact { text-align: center; color: #555; font-size: 8.8pt; margin-bottom: 8pt; }
+  .contact span + span::before { content: "•"; margin: 0 6pt; color: #888; }
+  h2 {
+    font-size: 10.5pt;
+    color: #1f3a68;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1.2pt solid #1f3a68;
+    padding-bottom: 1.5pt;
+    margin: 7pt 0 3pt;
+  }
+  p { margin-bottom: 2pt; }
+  .skills p { margin-bottom: 1.5pt; }
+  .skills b, .projects b { color: #1f3a68; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .company { font-weight: 700; font-size: 10pt; margin-top: 4pt; }
+  .role { font-style: italic; margin-top: 1pt; }
+  .meta { color: #555; white-space: nowrap; font-weight: 400; }
+  ul { margin: 2pt 0 2pt 14pt; }
+  li { margin-bottom: 1pt; padding-left: 1pt; }
+</style>
+</head>
+<body>
+
+<h1>MATT EBERHART</h1>
+<div class="contact">
+  <span>Charlotte, NC</span><span>carlmattheweberhart@gmail.com</span><span>matteberhart.com</span><span>linkedin.com/in/carleberhart</span>
+</div>
+
+<h2>Summary</h2>
+<p>Senior AI and platform engineer with 5+ years building production LLM applications, distributed APIs, and cloud
+infrastructure at Oracle Health and Microsoft Azure. Ships agentic and RAG systems for regulated healthcare, measured with
+LLM-as-judge evaluation, on a foundation of services handling millions of requests per day.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <p><b>AI &amp; LLM:</b> OpenAI &amp; Claude APIs, LangChain Deep Agents, RAG, Agent Workflows, MCP, Prompt Chaining, Human&#8209;in&#8209;the&#8209;Loop Systems, LLM&#8209;as&#8209;Judge Evaluation</p>
+  <p><b>Infrastructure:</b> Azure, OCI, Vercel, Kubernetes, Terraform, CI/CD, Postgres, NoSQL, Object Storage, Vault, Service Bus</p>
+  <p><b>Languages:</b> Java, TypeScript, C#, Python, SQL</p>
+  <p><b>Frameworks:</b> LangChain, MLflow, OpenAI Agents SDK, Vercel AI SDK, Next.js, React, React Native</p>
+  <p><b>Other:</b> Spanish (fluent)</p>
+</div>
+
+<h2>Experience</h2>
+
+<div class="row company"><span>Oracle</span><span class="meta">Charlotte, NC (remote)</span></div>
+<div class="row role"><span>Senior Member of Technical Staff, Oracle Health and AI Pharmacies</span><span class="meta">Apr 2025 – Present</span></div>
+<ul>
+  <li>Built production LLM agents on LangChain Deep Agents for 60 internal pharmaceutical researchers, processing ~300
+    DailyMed SPL documents/month and cutting first-draft creation from ~8 hours to 2 minutes.</li>
+  <li>Built MLflow LLM-as-judge evaluations to score agent output and compare prompt and model changes before release.</li>
+  <li>Built a RAG prototype that researchers use to query source documents in natural language during review.</li>
+  <li>Architected containerized services on Kubernetes with Terraform, OCI GenAI, Object Storage, Vault, key-value
+    storage, and managed workflows; own infrastructure and application releases.</li>
+</ul>
+
+<div class="row company"><span>Microsoft</span><span class="meta">Redmond, WA (hybrid)</span></div>
+<div class="row role"><span>Software Engineer II, Copilot Studio</span><span class="meta">Jun 2024 – Mar 2025</span></div>
+<ul>
+  <li>Implemented slot filling for AI Plugins, using conversation context to build connector requests in
+    multi-turn agent flows.</li>
+  <li>Led a cross-team initiative that cut active Customer Reported Incidents by 20% and set up triage and prioritization
+    processes adopted across the org.</li>
+</ul>
+<div class="row role"><span>Software Engineer → Software Engineer II, Azure Cost Management</span><span class="meta">May 2021 – Jun 2024</span></div>
+<ul>
+  <li>Owned synchronous Cost Management APIs handling up to 5M requests/day; designed an async path on Durable Functions
+    and Blob Storage for large customers exceeding synchronous limits.</li>
+  <li>Led shared authorization and rate-limiting packages adopted by 15 services handling tens of millions of requests/day.</li>
+  <li>Improved reliability by migrating SQL-based shard routing to microservices; built job-queuing services on Azure
+    Functions and Service Bus.</li>
+  <li>Automated deployments across test, canary, and multi-tenant production; served as primary contact and code reviewer
+    for co-development teams in India.</li>
+</ul>
+<div class="row role"><span>Software Engineer Intern: Azure Cost Management, Azure Marketplace, Windows</span><span class="meta">2018 – 2020</span></div>
+
+<h2>Projects</h2>
+<ul class="projects">
+  <li><b>ebvents</b>: Multi-tenant client-management platform for wedding and event venues; venues, couples, and planners
+    share one live estimate generated from a versioned price book. Next.js, Postgres with row-level security, Drizzle.</li>
+  <li><b>BNDR</b>: Shipped a social iOS app end-to-end; built the MVP with Next.js and Supabase, migrated to React Native,
+    integrated RevenueCat subscriptions and AdMob, and published to the App Store.</li>
+  <li><b>Paul-AI</b>: GroupMe agent for a 100-person basketball community; parses natural-language RSVPs, tracks
+    attendance, and automates weekly roster confirmations.</li>
+  <li><b>Client sites</b>: Small-business sites, including a rental quote and booking flow with Google Calendar scheduling.</li>
+</ul>
+
+<h2>Certifications</h2>
+<p><b>Anthropic:</b> Building with the Claude API (Apr 2026) • Claude Code in Action (Mar 2026) • Claude 101 (Mar 2026)</p>
+
+<h2>Education</h2>
+<div class="row company"><span>Virginia Polytechnic Institute and State University</span><span class="meta">Blacksburg, VA</span></div>
+<div class="row role"><span>B.A. Spanish, Minors in Computer Science and Mathematics</span><span class="meta">Aug 2016 – May 2021</span></div>
+
+</body>
+</html>

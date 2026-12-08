@@ -1,6 +1,84 @@
 import { Button } from "@/components/ui/button"
 import { Download } from "lucide-react"
 
+// Keep in sync with resume/resume.html (source of public/resume.pdf).
+type Role = {
+  title: string
+  org: string
+  dates: string
+  bullets: string[]
+  current?: boolean
+}
+
+const roles: Role[] = [
+  {
+    title: "Senior Member of Technical Staff",
+    org: "Oracle Health and AI - Pharmacies",
+    dates: "April 2025 - Present",
+    current: true,
+    bullets: [
+      "Built production LLM agents on LangChain Deep Agents for 60 internal pharmaceutical researchers, processing ~300 DailyMed SPL documents/month and cutting first-draft creation from ~8 hours to 2 minutes",
+      "Built MLflow LLM-as-judge evaluations to score agent output and compare prompt and model changes before release",
+      "Built a RAG prototype that researchers use to query source documents in natural language during review",
+      "Architected containerized services on Kubernetes with Terraform, OCI GenAI, Object Storage, Vault, key-value storage, and managed workflows; own infrastructure and application releases",
+    ],
+  },
+  {
+    title: "Software Engineer II",
+    org: "Microsoft - Copilot Studio",
+    dates: "June 2024 - March 2025",
+    bullets: [
+      "Implemented slot filling for AI Plugins, using conversation context to build connector requests in multi-turn agent flows",
+      "Led a cross-team initiative that cut active Customer Reported Incidents by 20% and set up triage and prioritization processes adopted across the org",
+    ],
+  },
+  {
+    title: "Software Engineer → Software Engineer II",
+    org: "Microsoft - Azure Cost Management",
+    dates: "May 2021 - June 2024",
+    bullets: [
+      "Owned synchronous Cost Management APIs handling up to 5M requests/day; designed an async path on Durable Functions and Blob Storage for large customers exceeding synchronous limits",
+      "Led shared authorization and rate-limiting packages adopted by 15 services handling tens of millions of requests/day",
+      "Improved reliability by migrating SQL-based shard routing to microservices; built job-queuing services on Azure Functions and Service Bus",
+      "Automated deployments across test, canary, and multi-tenant production; served as primary contact and code reviewer for co-development teams in India",
+    ],
+  },
+  {
+    title: "Software Engineer Intern",
+    org: "Microsoft - Azure Cost Management, Azure Marketplace, Windows",
+    dates: "2018 - 2020",
+    bullets: [],
+  },
+]
+
+const skills = [
+  "LangChain Deep Agents",
+  "OpenAI & Claude APIs",
+  "RAG",
+  "MCP",
+  "MLflow LLM Evaluation",
+  "Human-in-the-Loop Systems",
+  "Kubernetes",
+  "Terraform",
+  "Azure",
+  "OCI",
+  "Vercel",
+  "Postgres",
+  "Java",
+  "TypeScript",
+  "Python",
+  "C#",
+  "Next.js",
+  "React Native",
+  "Spanish (Fluent)",
+]
+
+const certifications = [
+  "Anthropic: Building with the Claude API (Apr 2026)",
+  "Anthropic: Claude Code in Action (Mar 2026)",
+  "Anthropic: Claude 101 (Mar 2026)",
+]
+
 export function Experience() {
   return (
     <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 scroll-mt-20">
@@ -16,167 +94,57 @@ export function Experience() {
         </div>
 
         <div className="space-y-6">
-          <div className="border-l-2 border-primary pl-4">
-            <div className="flex items-start justify-between gap-4 mb-2">
-              <div>
-                <h4 className="font-semibold">Senior Member of Technical Staff</h4>
-                <p className="text-muted-foreground">Oracle Health - Pharmacies</p>
+          {roles.map((role) => (
+            <div
+              key={`${role.org}-${role.dates}`}
+              className={`border-l-2 pl-4 ${role.current ? "border-primary" : "border-muted"}`}
+            >
+              <div className="flex items-start justify-between gap-4 mb-2">
+                <div>
+                  <h4 className="font-semibold">{role.title}</h4>
+                  <p className="text-muted-foreground">{role.org}</p>
+                </div>
+                <span className="text-sm text-muted-foreground whitespace-nowrap">{role.dates}</span>
               </div>
-              <span className="text-sm text-muted-foreground whitespace-nowrap">April 2025 - Present</span>
+              {role.bullets.length > 0 && (
+                <ul className="text-sm text-muted-foreground leading-relaxed space-y-1 list-disc list-inside">
+                  {role.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
+              )}
             </div>
-            <ul className="text-sm text-muted-foreground leading-relaxed space-y-1 list-disc list-inside">
-              <li>
-                Prototyped RAG solution for pharmaceutical researchers to retrieve information from medical journals
-              </li>
-              <li>
-                Implementing agents to extract relevant data from medical journals and propose changes for researcher
-                review
-              </li>
-              <li>First member of the Oracle Health Pharmacies org to get access to OpenAI APIs</li>
-            </ul>
-          </div>
-
-          <div className="border-l-2 border-primary pl-4">
-            <div className="flex items-start justify-between gap-4 mb-2">
-              <div>
-                <h4 className="font-semibold">Founder and Solo Developer</h4>
-                <p className="text-muted-foreground">BNDR LLC</p>
-              </div>
-              <span className="text-sm text-muted-foreground whitespace-nowrap">2025 - Present</span>
-            </div>
-            <ul className="text-sm text-muted-foreground leading-relaxed space-y-1 list-disc list-inside">
-              <li>Built MVP as a PWA using Vercel V0 and Supabase</li>
-              <li>Published to iOS App Store, migrated to React Native for RevenueCat and Google AdMob</li>
-              <li>Scaled to 125 users and 2 paying subscribers</li>
-            </ul>
-          </div>
-
-          <div className="border-l-2 border-muted pl-4">
-            <div className="flex items-start justify-between gap-4 mb-2">
-              <div>
-                <h4 className="font-semibold">Software Engineer II</h4>
-                <p className="text-muted-foreground">Microsoft - Copilot Studio</p>
-              </div>
-              <span className="text-sm text-muted-foreground whitespace-nowrap">June 2024 - March 2025</span>
-            </div>
-            <ul className="text-sm text-muted-foreground leading-relaxed space-y-1 list-disc list-inside">
-              <li>
-                Implemented slot filling for AI Plugins utilizing conversation context to construct connector requests
-              </li>
-              <li>
-                Led initiative that reduced active CRIs by 20% and created processes for prioritization and triaging
-              </li>
-            </ul>
-          </div>
-
-          <div className="border-l-2 border-muted pl-4">
-            <div className="flex items-start justify-between gap-4 mb-2">
-              <div>
-                <h4 className="font-semibold">Software Engineer II</h4>
-                <p className="text-muted-foreground">Microsoft - Azure Cost Management</p>
-              </div>
-              <span className="text-sm text-muted-foreground whitespace-nowrap">Sept 2023 - June 2024</span>
-            </div>
-            <ul className="text-sm text-muted-foreground leading-relaxed space-y-1 list-disc list-inside">
-              <li>
-                Implemented a service to queue jobs and maintain their status with Azure Functions and Service Bus
-                messaging
-              </li>
-              <li>Improved reliability by migrating from SQL based shard map to microservice based shard map</li>
-              <li>Acted as primary contact and reviewer for co-development efforts by teams in India</li>
-            </ul>
-          </div>
-
-          <div className="border-l-2 border-muted pl-4">
-            <div className="flex items-start justify-between gap-4 mb-2">
-              <div>
-                <h4 className="font-semibold">Software Engineer</h4>
-                <p className="text-muted-foreground">Microsoft - Azure Cost Management</p>
-              </div>
-              <span className="text-sm text-muted-foreground whitespace-nowrap">May 2021 - Sept 2023</span>
-            </div>
-            <ul className="text-sm text-muted-foreground leading-relaxed space-y-1 list-disc list-inside">
-              <li>Automated service build outs and releases across test, canary, and production environments</li>
-              <li>Drove package development to build consistent authorization and rate limiting experiences</li>
-              <li>Designed and implemented an asynchronous API powered by Azure Durable Functions and Blob Storage</li>
-              <li>Championed reliability investigations, BCDR reviews, repair items, and release freshness</li>
-            </ul>
-          </div>
-
-          <div className="border-l-2 border-muted pl-4">
-            <div className="flex items-start justify-between gap-4 mb-2">
-              <div>
-                <h4 className="font-semibold">Software Engineering Intern</h4>
-                <p className="text-muted-foreground">Microsoft</p>
-              </div>
-              <span className="text-sm text-muted-foreground whitespace-nowrap">2018 - 2020</span>
-            </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Software Engineer Intern roles on Azure Cost Management (2020), Azure Marketplace (2019), and Windows
-              (2018)
-            </p>
-          </div>
-
-          <div className="border-l-2 border-muted pl-4">
-            <div className="flex items-start justify-between gap-4 mb-2">
-              <div>
-                <h4 className="font-semibold">Software Engineering Intern</h4>
-                <p className="text-muted-foreground">TwinThread</p>
-              </div>
-              <span className="text-sm text-muted-foreground whitespace-nowrap">Summer 2017</span>
-            </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Built web applications using React and modern JavaScript frameworks for IoT analytics platform
-            </p>
-          </div>
+          ))}
         </div>
 
         <div className="mt-12 space-y-8">
           <div>
             <h3 className="text-xl font-semibold mb-4">Education</h3>
-            <div className="space-y-4">
-              <div className="border-l-2 border-accent pl-4">
-                <div className="flex items-start justify-between gap-4 mb-2">
-                  <div>
-                    <h4 className="font-semibold">Virginia Polytechnic Institute and State University</h4>
-                    <p className="text-muted-foreground">Bachelor of Arts in Spanish</p>
-                  </div>
-                  <span className="text-sm text-muted-foreground whitespace-nowrap">2016 - 2021</span>
+            <div className="border-l-2 border-accent pl-4">
+              <div className="flex items-start justify-between gap-4 mb-2">
+                <div>
+                  <h4 className="font-semibold">Virginia Polytechnic Institute and State University</h4>
+                  <p className="text-muted-foreground">Bachelor of Arts in Spanish</p>
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Minors in Computer Science and Mathematics
-                </p>
+                <span className="text-sm text-muted-foreground whitespace-nowrap">2016 - 2021</span>
               </div>
-
-              <div className="border-l-2 border-accent pl-4">
-                <div className="flex items-start justify-between gap-4">
-                  <h4 className="font-semibold">Loudoun Valley High School</h4>
-                  <span className="text-sm text-muted-foreground whitespace-nowrap">2012 - 2016</span>
-                </div>
-              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">Minors in Computer Science and Mathematics</p>
             </div>
+          </div>
+
+          <div>
+            <h3 className="text-xl font-semibold mb-4">Certifications</h3>
+            <ul className="text-sm text-muted-foreground leading-relaxed space-y-1 list-disc list-inside">
+              {certifications.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
           </div>
 
           <div>
             <h3 className="text-xl font-semibold mb-4">Skills</h3>
             <div className="flex flex-wrap gap-2">
-              {[
-                "Claude Code",
-                "Vercel",
-                "Next.js",
-                "React Native",
-                "Cursor",
-                "Supabase",
-                "AI Agents",
-                "RAG",
-                "Python",
-                "iOS / App Store Connect",
-                "Azure",
-                "C#",
-                "Microservices",
-                "Release Management",
-                "Spanish (Fluent)",
-              ].map((skill) => (
+              {skills.map((skill) => (
                 <span key={skill} className="px-3 py-1 bg-muted rounded-full text-sm">
                   {skill}
                 </span>
