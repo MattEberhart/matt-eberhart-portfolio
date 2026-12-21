@@ -9,7 +9,7 @@ import { Footer } from "@/components/footer"
 
 const baseUrl =
   process.env.NEXT_PUBLIC_BASE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://matteberhart.com")
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://www.matteberhart.com")
 const siteUrl = baseUrl.replace(/\/$/, "")
 
 // Structured data for projects (SoftwareApplication schema).
