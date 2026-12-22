@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Send titles and descriptions in <head> to everyone. Otherwise Workers streams them later in the page.
+  htmlLimitedBots: /.*/,
   typescript: {
     ignoreBuildErrors: true,
   },
