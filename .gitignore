@@ -56,3 +56,8 @@ Thumbs.db
 # Logs
 logs
 *.log
+.vinext/
+.cloudflare/
+
+# Cloudflare local secrets
+.dev.vars*
