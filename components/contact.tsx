@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Send, CheckCircle, AlertCircle, Zap, Wrench, Globe, Smartphone } from "lucide-react"
@@ -11,6 +11,13 @@ const inputClass =
 export function Contact() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" })
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
+  const [errorMessage, setErrorMessage] = useState("")
+  const honeypotRef = useRef<HTMLInputElement>(null)
+  const loadedAt = useRef(0)
+
+  useEffect(() => {
+    loadedAt.current = performance.now()
+  }, [])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
@@ -19,16 +26,23 @@ export function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setStatus("loading")
+    setErrorMessage("")
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          website: honeypotRef.current?.value ?? "",
+          elapsedMs: Math.round(performance.now() - loadedAt.current),
+        }),
       })
       if (res.ok) {
         setStatus("success")
         setForm({ name: "", email: "", subject: "", message: "" })
       } else {
+        // 400s explain what to fix; anything else gets the generic message.
+        if (res.status === 400) setErrorMessage((await res.json()).error ?? "")
         setStatus("error")
       }
     } catch {
@@ -117,6 +131,21 @@ export function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Honeypot: hidden from people, filled in by bots. */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                    <label htmlFor="website">Leave this field empty</label>
+                    <input
+                      ref={honeypotRef}
+                      id="website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      data-1p-ignore
+                      data-lpignore="true"
+                    />
+                  </div>
+
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
                       <label htmlFor="name" className="text-sm font-medium">
@@ -125,6 +154,7 @@ export function Contact() {
                       <input
                         id="name"
                         name="name"
+                        maxLength={100}
                         type="text"
                         required
                         value={form.name}
@@ -140,6 +170,7 @@ export function Contact() {
                       <input
                         id="email"
                         name="email"
+                        maxLength={254}
                         type="email"
                         required
                         value={form.email}
@@ -157,6 +188,7 @@ export function Contact() {
                     <input
                       id="subject"
                       name="subject"
+                      maxLength={200}
                       type="text"
                       required
                       value={form.subject}
@@ -173,6 +205,7 @@ export function Contact() {
                     <textarea
                       id="message"
                       name="message"
+                      maxLength={5000}
                       required
                       value={form.message}
                       onChange={handleChange}
@@ -185,7 +218,7 @@ export function Contact() {
                   {status === "error" && (
                     <div className="flex items-center gap-2 text-sm text-destructive">
                       <AlertCircle className="h-4 w-4 flex-shrink-0" />
-                      Something went wrong. Please try again or email me directly.
+                      {errorMessage || "Something went wrong. Please try again or email me directly."}
                     </div>
                   )}
 

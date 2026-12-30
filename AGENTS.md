@@ -29,7 +29,7 @@ Single-page portfolio built with **Next.js 16** (App Router), **Tailwind CSS v4*
 - `app/layout.tsx` — metadata, JSON-LD structured data (Person, WebSite, Organization, ProfessionalService schemas)
 - `app/page.tsx` — project-level JSON-LD (SoftwareApplication schemas)
 - `app/robots.ts`, `app/sitemap.ts` — Next.js-generated `robots.txt` and `sitemap.xml`; both read `NEXT_PUBLIC_BASE_URL`
-- `app/api/contact/route.ts` — POST handler using Resend to email `carlmattheweberhart@gmail.com`; requires `RESEND_API_KEY` env var
+- `app/api/contact/route.ts` — POST handler using Resend to email `carlmattheweberhart@gmail.com`; requires `RESEND_API_KEY` env var. Spam checks: a hidden `website` honeypot, a 3-second minimum fill time (`elapsedMs`) and field validation. A Cloudflare WAF rule also blocks Tor from POSTing here. Leave Bot Fight Mode off, since it would challenge AI search agents
 
 **Styling:** Tailwind CSS v4 with `tw-animate-css`. Dark mode is hard-coded (`<html className="dark">`). CSS variables for theming are defined in `app/globals.css`. A duplicate `styles/globals.css` exists but `app/globals.css` is the one imported by layout.
 
