@@ -167,12 +167,9 @@ NEXT_PUBLIC_BASE_URL=https://your-domain.com
 
 ## Deployment
 
-This site is ready to deploy to Vercel:
-
-1. Push your code to GitHub
-2. Import the repository in Vercel
-3. **Set the `NEXT_PUBLIC_BASE_URL` environment variable** in Vercel dashboard (Settings → Environment Variables)
-4. Deploy!
+The site runs on Cloudflare Workers. Merging to `main` builds and deploys it (Workers Builds, Worker
+`matt-eberhart-portfolio`). `NEXT_PUBLIC_*` values are build variables in that Worker's build settings; secrets are
+Worker secrets, and each must also be declared in `cloudflare.config.ts`.
 
 ## Technology Stack
 

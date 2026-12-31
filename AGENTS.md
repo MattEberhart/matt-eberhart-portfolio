@@ -40,4 +40,4 @@ Single-page portfolio built with **Next.js 16** (App Router), **Tailwind CSS v4*
 - `NEXT_PUBLIC_BASE_URL` env var controls the canonical URL; falls back to `VERCEL_URL`, then `https://www.matteberhart.com`
 - Resume PDF served as static file at `public/resume.pdf`
 - Images in `public/images/` (project screenshots); personal photos in `public/` root
-- Hosting is moving from Vercel to Cloudflare Workers: `vinext` builds the Next.js app and `cloudflare.config.ts` configures the Worker. Every secret must be declared there.
+- Hosted on Cloudflare Workers: `vinext` builds the Next.js app and `cloudflare.config.ts` configures the Worker. Every secret must be declared there. Merging to `main` deploys; the check to wait for is `Workers Builds: matt-eberhart-portfolio`. The old Vercel project is disconnected from GitHub, so there are no Vercel builds, previews or statuses to wait for.
