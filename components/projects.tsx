@@ -273,8 +273,16 @@ export function Projects() {
                   Victory Lap reads your workouts, steps, and miles from Apple Health and turns them into full-screen
                   cards you can share as images or a vertical slideshow video. Pick any year and switch between 12
                   themes. On iPhones with Apple Intelligence, the on-device model writes a nickname that sums up your
-                  year. Health data stays on the phone, with no account, ads, or tracking. A Swift app reads HealthKit
-                  and shows the cards, which are built in JavaScript.
+                  year. Health data stays on the phone, with no account, ads, or tracking. My friend{" "}
+                  <a
+                    href="https://github.com/chrisherczeg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    Chris Herczeg
+                  </a>{" "}
+                  made the original web app. I built on it to make the iPhone app, which reads HealthKit in Swift.
                 </p>
               </div>
               <div className="space-y-3">

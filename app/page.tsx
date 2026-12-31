@@ -105,7 +105,7 @@ const projectsSchema = [
     alternateName: "victory-lap",
     applicationCategory: "HealthApplication",
     operatingSystem: "iOS 17.0 or later",
-    description: "iPhone app that turns Apple Health data into a fitness year in review. Reads workouts, steps, and miles from HealthKit and makes full-screen cards to share as images or a vertical slideshow video, with 12 themes. Health data stays on the phone.",
+    description: "iPhone app that turns Apple Health data into a fitness year in review. Reads workouts, steps, and miles from HealthKit and makes full-screen cards to share as images or a vertical slideshow video, with 12 themes. Health data stays on the phone. Matt Eberhart built the iPhone app on his friend Chris Herczeg's original web app.",
     url: "https://apps.apple.com/us/app/victory-lap-year-in-review/id6851788462",
     downloadUrl: "https://apps.apple.com/us/app/victory-lap-year-in-review/id6851788462",
     image: `${siteUrl}/images/victory-lap.jpg`,
@@ -113,11 +113,18 @@ const projectsSchema = [
       "https://apps.apple.com/us/app/victory-lap-year-in-review/id6851788462",
       "https://github.com/MattEberhart/apple_fitness_year_in_review",
     ],
-    author: {
-      "@type": "Person",
-      name: "Matt Eberhart",
-      url: siteUrl,
-    },
+    author: [
+      {
+        "@type": "Person",
+        name: "Matt Eberhart",
+        url: siteUrl,
+      },
+      {
+        "@type": "Person",
+        name: "Chris Herczeg",
+        url: "https://github.com/chrisherczeg",
+      },
+    ],
     creator: {
       "@type": "Organization",
       name: "BNDR LLC",
