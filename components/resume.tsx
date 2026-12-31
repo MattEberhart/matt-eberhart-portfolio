@@ -62,6 +62,7 @@ const skills = [
   "Terraform",
   "Azure",
   "OCI",
+  "Cloudflare",
   "Vercel",
   "Postgres",
   "Java",

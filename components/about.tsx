@@ -98,8 +98,8 @@ export function About() {
                   <h3 className="font-semibold text-lg">Personal</h3>
                   <div className="text-sm text-muted-foreground leading-relaxed">
                     <p>
-                      At 27, I share my life with my fiancé Lydia and our cat Millie in Charlotte. When I'm not coding,
-                      you'll find me on the basketball court or golf course. I spent four years in Seattle where I
+                      At 28, I live in Enderly Park in Charlotte with my wife Lydia and our cats, Millie and Melon. When I'm
+                      not coding, you'll find me on the basketball court or golf course. I spent four years in Seattle where I
                       picked up skiing and snowboarding. Growing up in Virginia, I played baseball and the viola, and I
                       still enjoy cycling whenever I get the chance.
                     </p>

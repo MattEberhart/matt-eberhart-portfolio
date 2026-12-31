@@ -118,7 +118,7 @@ const personSchema = {
   name: "Matt Eberhart",
   jobTitle: "Software Engineer",
   description:
-    "Software Engineer specializing in cloud infrastructure, AI agents, and full-stack development. Former Microsoft & Oracle engineer.",
+    "Software Engineer at Oracle Health specializing in cloud infrastructure, AI agents, and full-stack development. Former Microsoft engineer.",
   url: siteUrl,
   image: `${siteUrl}/images/img-7966.jpeg`,
   sameAs: [

@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"
-import { Smartphone, Users, Camera, TrendingUp, ExternalLink, Instagram, Bot, MessageSquare, CheckCircle, DollarSign, Calendar, Shield, Mail, Github, Trophy, Database, Lock, ListOrdered, Palette, Cake, Image as ImageIcon, Search } from "lucide-react"
+import { Smartphone, Users, Camera, TrendingUp, ExternalLink, Instagram, Bot, MessageSquare, CheckCircle, DollarSign, Calendar, Shield, Mail, Github, Trophy, Database, Lock, ListOrdered, Palette, Cake, Image as ImageIcon, Search, PartyPopper, Play, Bookmark, Activity, Share2 } from "lucide-react"
 import Image from "next/image"
 
 export function Projects() {
@@ -21,7 +21,7 @@ export function Projects() {
                 <div className="space-y-2 flex-1">
                   <CardTitle className="text-2xl">bndr</CardTitle>
                   <CardDescription className="text-base">
-                    PWA and iOS app for tracking drinks and party stats with friends
+                    iOS, Android, and web app for tracking drinks and party stats with friends
                   </CardDescription>
                 </div>
                 <div className="rounded-lg bg-[#6c4fb3] p-3">
@@ -33,7 +33,8 @@ export function Projects() {
               <div className="prose prose-sm text-muted-foreground max-w-none">
                 <p>
                   A social app that helps friends track their night out adventures. Share photos, keep tabs on drinks,
-                  and create memorable stats from your gatherings.
+                  and create memorable stats from your gatherings. Fiestas bring a whole group&apos;s stats and photos together
+                  for one event.
                 </p>
               </div>
 
@@ -41,6 +42,10 @@ export function Projects() {
                 <div className="flex items-center gap-2 text-sm">
                   <Users className="h-4 w-4 text-muted-foreground" />
                   <span className="text-muted-foreground">Social features for friend groups</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <PartyPopper className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Fiestas for group events, with shared stats and photos</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <Camera className="h-4 w-4 text-muted-foreground" />
@@ -57,6 +62,12 @@ export function Projects() {
                   <a href="https://apps.apple.com/us/app/bndr/id6749908487" target="_blank" rel="noopener noreferrer">
                     <Smartphone className="mr-2 h-4 w-4" />
                     Download on App Store
+                  </a>
+                </Button>
+                <Button variant="default" asChild>
+                  <a href="https://play.google.com/store/apps/details?id=com.bndr.app" target="_blank" rel="noopener noreferrer">
+                    <Play className="mr-2 h-4 w-4" />
+                    Get it on Google Play
                   </a>
                 </Button>
                 <Button variant="default" asChild>
@@ -92,73 +103,9 @@ export function Projects() {
               <div className="flex flex-wrap gap-2 pt-2">
                 <Badge variant="secondary">Progressive Web App</Badge>
                 <Badge variant="secondary">iOS</Badge>
+                <Badge variant="secondary">Android</Badge>
                 <Badge variant="secondary">Social</Badge>
                 <Badge variant="secondary">Photo Sharing</Badge>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="overflow-hidden hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <div className="flex items-start justify-between gap-4">
-                <div className="space-y-2 flex-1">
-                  <CardTitle className="text-2xl">second-nature</CardTitle>
-                  <CardDescription className="text-base">
-                    Studio and event-rental site for a Charlotte, NC creative business
-                  </CardDescription>
-                </div>
-                <div className="rounded-lg bg-primary/10 p-3">
-                  <Palette className="h-8 w-8 text-primary" />
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="prose prose-sm text-muted-foreground max-w-none">
-                <p>
-                  Second Nature Creative Studio spans two service lines: Studio, for creative and digital marketing
-                  consulting, and Gatherings, for curated event rental packages. Visitors build their own rental
-                  estimate and get a live delivery-cost quote, then book a consultation that&apos;s created directly
-                  on the owner&apos;s Google Calendar with an auto-generated Meet link. An admin dashboard over
-                  Supabase manages the catalog, settings, and incoming leads, with Resend sending confirmation and
-                  notification emails. Built with Next.js, Supabase, and the Google Calendar and Routes APIs,
-                  deployed on Vercel.
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-sm">
-                  <DollarSign className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-muted-foreground">Build-your-own estimate tool with live delivery-cost quotes</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Calendar className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-muted-foreground">Consultation booking synced to Google Calendar with auto-generated Meet links</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Shield className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-muted-foreground">Admin dashboard over Supabase for catalog, settings, and lead management</span>
-                </div>
-                <div className="flex items-center gap-2 text-sm">
-                  <Mail className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-muted-foreground">Resend-powered confirmation and notification emails</span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Button variant="default" asChild>
-                  <a href="https://www.secondnaturecreative.com" target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    Visit Website
-                  </a>
-                </Button>
-              </div>
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                <Badge variant="secondary">Next.js</Badge>
-                <Badge variant="secondary">Supabase</Badge>
-                <Badge variant="secondary">Resend</Badge>
-                <Badge variant="secondary">Google Calendar API</Badge>
-                <Badge variant="secondary">Vercel</Badge>
               </div>
             </CardContent>
           </Card>
@@ -186,7 +133,7 @@ export function Projects() {
                   rules like staffing per seated guest. Couples sign in to a portal on the venue&apos;s domain to build
                   menus, manage guests and tables, and track contract and deposit steps. One multi-tenant Next.js app
                   serves every venue by hostname, on Neon Postgres with row-level security, Drizzle ORM, self-hosted
-                  Better Auth, and Resend, deployed on Vercel.
+                  Better Auth, and Resend, deployed on Cloudflare Workers.
                 </p>
               </div>
 
@@ -228,7 +175,146 @@ export function Projects() {
                 <Badge variant="secondary">Drizzle ORM</Badge>
                 <Badge variant="secondary">Better Auth</Badge>
                 <Badge variant="secondary">Resend</Badge>
-                <Badge variant="secondary">Vercel</Badge>
+                <Badge variant="secondary">Cloudflare Workers</Badge>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="overflow-hidden hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-2 flex-1">
+                  <CardTitle className="text-2xl">second-nature</CardTitle>
+                  <CardDescription className="text-base">
+                    Studio and event-rental site for a Charlotte, NC creative business
+                  </CardDescription>
+                </div>
+                <div className="rounded-lg bg-primary/10 p-3">
+                  <Palette className="h-8 w-8 text-primary" />
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="prose prose-sm text-muted-foreground max-w-none">
+                <p>
+                  Second Nature Creative Studio spans two service lines: Studio, for creative and digital marketing
+                  consulting, and Gatherings, for curated event rental packages. Visitors build their own rental
+                  estimate with a live delivery-cost quote, save it for later through a private emailed link, and book a consultation that&apos;s created directly
+                  on the owner&apos;s Google Calendar with an auto-generated Meet link. An admin dashboard over
+                  Supabase manages customers, quotes, inventory, and settings, with Resend sending confirmation and
+                  notification emails. Built with Next.js, Supabase, and the Google Calendar and Routes APIs,
+                  deployed on Cloudflare Workers.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-sm">
+                  <DollarSign className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Build-your-own estimate tool with live delivery-cost quotes</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Bookmark className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Saved quotes that customers reopen from a private emailed link</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Calendar className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Consultation booking synced to Google Calendar with auto-generated Meet links</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Shield className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Admin dashboard for customers, quotes, inventory, and settings</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Mail className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Resend-powered confirmation and notification emails</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Button variant="default" asChild>
+                  <a href="https://www.secondnaturecreative.com" target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="mr-2 h-4 w-4" />
+                    Visit Website
+                  </a>
+                </Button>
+              </div>
+
+              <div className="flex flex-wrap gap-2 pt-2">
+                <Badge variant="secondary">Next.js</Badge>
+                <Badge variant="secondary">Supabase</Badge>
+                <Badge variant="secondary">Resend</Badge>
+                <Badge variant="secondary">Google Calendar API</Badge>
+                <Badge variant="secondary">Cloudflare Workers</Badge>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="overflow-hidden hover:shadow-lg transition-shadow">
+            <CardHeader>
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-2 flex-1">
+                  <CardTitle className="text-2xl">victory-lap</CardTitle>
+                  <CardDescription className="text-base">
+                    iPhone app that turns Apple Health data into a fitness year in review
+                  </CardDescription>
+                </div>
+                <Image
+                  src="/images/victory-lap.jpg"
+                  alt="Victory Lap app icon"
+                  width={56}
+                  height={56}
+                  className="h-14 w-14 rounded-lg"
+                />
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="prose prose-sm text-muted-foreground max-w-none">
+                <p>
+                  Victory Lap reads your workouts, steps, and miles from Apple Health and turns them into full-screen
+                  cards you can share as images or a vertical slideshow video. Pick any year and switch between 12
+                  themes. On iPhones with Apple Intelligence, the on-device model writes a nickname that sums up your
+                  year. Health data stays on the phone, with no account, ads, or tracking. A Swift app reads HealthKit
+                  and shows the cards, which are built in JavaScript.
+                </p>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-sm">
+                  <Activity className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Workouts, training time, streaks, steps, and miles from HealthKit</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Share2 className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Share as a slideshow video, a full set of images, or a single card</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Bot className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Nickname written by the on-device Apple Intelligence model</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <Lock className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">No account, and Health data never leaves the phone</span>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Button variant="default" asChild>
+                  <a href="https://apps.apple.com/us/app/victory-lap-year-in-review/id6851788462" target="_blank" rel="noopener noreferrer">
+                    <Smartphone className="mr-2 h-4 w-4" />
+                    Download on App Store
+                  </a>
+                </Button>
+                <Button variant="default" asChild>
+                  <a href="https://github.com/MattEberhart/apple_fitness_year_in_review" target="_blank" rel="noopener noreferrer">
+                    <Github className="mr-2 h-4 w-4" />
+                    View on GitHub
+                  </a>
+                </Button>
+              </div>
+              <div className="flex flex-wrap gap-2 pt-2">
+                <Badge variant="secondary">iOS</Badge>
+                <Badge variant="secondary">Swift</Badge>
+                <Badge variant="secondary">HealthKit</Badge>
+                <Badge variant="secondary">Apple Intelligence</Badge>
+                <Badge variant="secondary">JavaScript</Badge>
               </div>
             </CardContent>
           </Card>
@@ -254,7 +340,7 @@ export function Projects() {
                   decorated sugar cookies, cheesecakes, and breads. The site showcases the bakery&apos;s offerings, a
                   photo gallery, and an FAQ. Customers send bake requests with their date, occasion, and headcount
                   through a form that emails the baker via Resend, and she replies with a quote straight to the
-                  customer. Built with Next.js and Tailwind CSS, deployed on Vercel.
+                  customer. Built with Next.js and Tailwind CSS, deployed on Cloudflare Workers.
                 </p>
               </div>
 
@@ -286,7 +372,7 @@ export function Projects() {
                 <Badge variant="secondary">Next.js</Badge>
                 <Badge variant="secondary">Tailwind CSS</Badge>
                 <Badge variant="secondary">Resend</Badge>
-                <Badge variant="secondary">Vercel</Badge>
+                <Badge variant="secondary">Cloudflare Workers</Badge>
               </div>
             </CardContent>
           </Card>
@@ -492,7 +578,8 @@ export function Projects() {
                   Jacob&apos;s Sheet is the dashboard I built for my fantasy football league&apos;s weekly DraftKings
                   contests, tracking DK Points for contest scoring and Kurt Credits for the season-long ledger. I&apos;m
                   the commissioner, so I use the Submit view each week to enter all 15 scores, review the automatic
-                  ranking, and copy a group-chat recap. The site also holds a reconciled 2022-2025 historical archive
+                  ranking, and copy a group-chat recap. A payment tracker records who has paid each week, and a shame board
+                  lists anyone who still owes. The site also holds a reconciled 2022-2025 historical archive
                   imported from the league&apos;s original spreadsheets. Built on Next.js 16 and Turso serverless
                   SQLite, deployed on Vercel.
                 </p>
@@ -506,6 +593,10 @@ export function Projects() {
                 <div className="flex items-center gap-2 text-sm">
                   <Calendar className="h-4 w-4 text-muted-foreground" />
                   <span className="text-muted-foreground">Weekly results view with each contest&apos;s finish and score</span>
+                </div>
+                <div className="flex items-center gap-2 text-sm">
+                  <DollarSign className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-muted-foreground">Weekly payment tracker and a shame board for unpaid balances</span>
                 </div>
                 <div className="flex items-center gap-2 text-sm">
                   <Shield className="h-4 w-4 text-muted-foreground" />
