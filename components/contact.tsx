@@ -95,8 +95,8 @@ export function Contact() {
                 <div>
                   <h3 className="font-semibold mb-1">Mobile Apps</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    iOS and Android apps built with React Native. I{"'"}ve shipped to the App Store — I know what it
-                    takes to get from idea to launch.
+                    iOS and Android apps built with React Native. I{"'"}ve shipped to both the App Store and
+                    Google Play, so I know what it takes to get from idea to launch.
                   </p>
                 </div>
               </div>
